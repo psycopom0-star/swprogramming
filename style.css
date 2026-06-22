@@ -1,0 +1,1142 @@
+/* ==========================================================================
+   유권자 공약 소개 서비스 - Style Sheets
+   Theme: Premium Modern Glassmorphism (Light / Dark Mode Support)
+   Font: Pretendard
+   ========================================================================== */
+
+/* 1. Theme Configuration & Variables */
+:root {
+    --font-primary: 'Pretendard', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+    
+    /* Light Theme Variables */
+    --bg-app: #f4f6fa;
+    --bg-header: rgba(255, 255, 255, 0.8);
+    --bg-card: rgba(255, 255, 255, 0.7);
+    --bg-card-hover: rgba(255, 255, 255, 0.9);
+    --bg-input: rgba(255, 255, 255, 0.9);
+    --bg-modal: rgba(255, 255, 255, 0.9);
+    --bg-pill: rgba(0, 0, 0, 0.05);
+    --bg-pill-active: #1e293b;
+    --bg-ai-summary: rgba(99, 102, 241, 0.08);
+    
+    --text-primary: #1e293b;
+    --text-secondary: #64748b;
+    --text-inverse: #ffffff;
+    --text-pill-active: #ffffff;
+    
+    --border-color: rgba(0, 0, 0, 0.08);
+    --border-hover: rgba(0, 0, 0, 0.15);
+    
+    --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.08), 0 4px 6px -2px rgba(0, 0, 0, 0.04);
+    --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    --shadow-glow-blue: 0 0 15px rgba(37, 99, 235, 0.2);
+    --shadow-glow-red: 0 0 15px rgba(220, 38, 38, 0.2);
+    
+    /* Party Colors */
+    --party-blue: #004ea2;      /* 더불어민주당 파란색 */
+    --party-blue-light: #e0f2fe;
+    --party-blue-glow: rgba(0, 78, 162, 0.15);
+    --party-red: #e60024;       /* 국민의힘 빨간색 */
+    --party-red-light: #fee2e2;
+    --party-red-glow: rgba(230, 0, 36, 0.15);
+    
+    /* Global Accents */
+    --accent: #6366f1; /* Indigo */
+    --accent-hover: #4f46e5;
+    --glass-blur: blur(12px);
+    --transition-speed: 0.3s;
+}
+
+/* Dark Theme Variables */
+body.dark-theme {
+    --bg-app: #0f172a;
+    --bg-header: rgba(15, 23, 42, 0.8);
+    --bg-card: rgba(30, 41, 59, 0.7);
+    --bg-card-hover: rgba(30, 41, 59, 0.9);
+    --bg-input: rgba(30, 41, 59, 0.9);
+    --bg-modal: rgba(15, 23, 42, 0.95);
+    --bg-pill: rgba(255, 255, 255, 0.08);
+    --bg-pill-active: #ffffff;
+    --bg-ai-summary: rgba(129, 140, 248, 0.12);
+    
+    --text-primary: #f8fafc;
+    --text-secondary: #94a3b8;
+    --text-inverse: #0f172a;
+    --text-pill-active: #0f172a;
+    
+    --border-color: rgba(255, 255, 255, 0.08);
+    --border-hover: rgba(255, 255, 255, 0.2);
+    
+    --shadow-sm: 0 4px 6px -1px rgba(0, 0, 0, 0.2);
+    --shadow-md: 0 10px 15px -3px rgba(0, 0, 0, 0.3);
+    --shadow-lg: 0 20px 25px -5px rgba(0, 0, 0, 0.4);
+    --shadow-glow-blue: 0 0 25px rgba(37, 99, 235, 0.4);
+    --shadow-glow-red: 0 0 25px rgba(239, 68, 68, 0.4);
+    
+    --party-blue: #3b82f6;
+    --party-blue-light: rgba(59, 130, 246, 0.2);
+    --party-red: #ef4444;
+    --party-red-light: rgba(239, 68, 68, 0.2);
+    
+    --accent: #818cf8;
+    --accent-hover: #6366f1;
+}
+
+/* 2. Global Resets & Layout */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--font-primary);
+}
+
+body {
+    background-color: var(--bg-app);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    transition: background-color var(--transition-speed), color var(--transition-speed);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: var(--text-secondary);
+    border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: var(--text-primary);
+}
+
+.app-container {
+    width: 100%;
+    max-width: 900px;
+    padding: 0 20px 80px 20px;
+    position: relative;
+}
+
+/* 3. Header & Logo Styling */
+.app-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    background-color: var(--bg-header);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    z-index: 10;
+    border-bottom: 1px solid var(--border-color);
+    margin-bottom: 30px;
+}
+
+.header-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-icon {
+    font-size: 1.5rem;
+    color: var(--accent);
+}
+
+.header-logo h1 {
+    font-size: 1.25rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.theme-toggle {
+    background: none;
+    border: 1px solid var(--border-color);
+    padding: 10px;
+    border-radius: 50%;
+    color: var(--text-primary);
+    cursor: pointer;
+    font-size: 1rem;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color var(--transition-speed), transform var(--transition-speed);
+}
+
+.theme-toggle:hover {
+    background-color: var(--bg-pill);
+    transform: rotate(15deg);
+}
+
+/* 4. Hero Section */
+.hero-section {
+    text-align: center;
+    margin-bottom: 35px;
+    padding: 40px 20px;
+    border-radius: 24px;
+    background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(37, 99, 235, 0.05) 100%);
+    border: 1px solid var(--border-color);
+}
+
+.hero-content h2 {
+    font-size: 1.85rem;
+    font-weight: 800;
+    line-height: 1.3;
+    margin-bottom: 12px;
+    letter-spacing: -1px;
+}
+
+.hero-content .highlight {
+    color: var(--accent);
+    background: linear-gradient(to right, var(--accent), #3b82f6);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.hero-content p {
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+    font-weight: 500;
+}
+
+/* 5. Search & Filters Section */
+.search-section {
+    margin-bottom: 40px;
+}
+
+.search-box-container {
+    position: relative;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+.search-input-wrapper {
+    display: flex;
+    align-items: center;
+    background-color: var(--bg-input);
+    border: 2px solid var(--border-color);
+    border-radius: 16px;
+    padding: 6px 16px;
+    box-shadow: var(--shadow-sm);
+    transition: border-color var(--transition-speed), box-shadow var(--transition-speed);
+}
+
+.search-input-wrapper:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.15);
+}
+
+.search-icon {
+    color: var(--text-secondary);
+    font-size: 1.1rem;
+    margin-right: 12px;
+}
+
+.search-input-wrapper input {
+    width: 100%;
+    border: none;
+    background: transparent;
+    padding: 12px 0;
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    outline: none;
+}
+
+.search-input-wrapper input::placeholder {
+    color: var(--text-secondary);
+    font-weight: 500;
+}
+
+.clear-btn {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    cursor: pointer;
+    font-size: 1.1rem;
+    padding: 5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: background-color 0.2s;
+}
+
+.clear-btn:hover {
+    background-color: var(--bg-pill);
+    color: var(--text-primary);
+}
+
+/* Autocomplete Suggestion Dropdown */
+.suggestions-dropdown {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 0;
+    right: 0;
+    background-color: var(--bg-modal);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    box-shadow: var(--shadow-lg);
+    z-index: 5;
+    max-height: 250px;
+    overflow-y: auto;
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    animation: fadeIn 0.2s ease-out;
+}
+
+.suggestion-item {
+    display: flex;
+    align-items: center;
+    padding: 14px 20px;
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--text-primary);
+    transition: background-color 0.2s;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.suggestion-item:last-child {
+    border-bottom: none;
+}
+
+.suggestion-item:hover {
+    background-color: var(--bg-pill);
+}
+
+.suggestion-item i {
+    margin-right: 12px;
+    color: var(--accent);
+}
+
+/* Quick pills list */
+.quick-pills-container {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.quick-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding-left: 4px;
+}
+
+.quick-pills-wrapper {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding: 4px;
+    /* Hide scrollbar for Chrome, Safari and Opera */
+    scrollbar-width: none; /* Firefox */
+}
+
+.quick-pills-wrapper::-webkit-scrollbar {
+    display: none; /* Safari and Chrome */
+}
+
+.pill {
+    padding: 10px 18px;
+    border-radius: 30px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-primary);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.2s ease;
+    box-shadow: var(--shadow-sm);
+}
+
+.pill:hover {
+    background-color: var(--bg-card-hover);
+    transform: translateY(-2px);
+    border-color: var(--text-secondary);
+}
+
+.pill.active {
+    background-color: var(--bg-pill-active);
+    color: var(--text-inverse);
+    border-color: var(--bg-pill-active);
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+/* 6. Content Section - Active City & Candidates Grid */
+.content-area {
+    margin-bottom: 50px;
+}
+
+.active-city-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    padding: 0 4px;
+}
+
+.active-city-header h3 {
+    font-size: 1.3rem;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+}
+
+.candidate-count-badge {
+    padding: 6px 12px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    background-color: var(--bg-pill);
+    color: var(--text-secondary);
+}
+
+.candidates-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 24px;
+}
+
+@media (min-width: 650px) {
+    .candidates-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+/* 7. Candidate Card Styling */
+.candidate-card {
+    background-color: var(--bg-card);
+    border-radius: 24px;
+    border: 1px solid var(--border-color);
+    padding: 24px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 20px;
+    transition: transform var(--transition-speed), border-color var(--transition-speed), box-shadow var(--transition-speed);
+    box-shadow: var(--shadow-md);
+    cursor: pointer;
+    overflow: hidden;
+}
+
+.candidate-card:hover {
+    transform: translateY(-6px);
+    background-color: var(--bg-card-hover);
+}
+
+/* Party Accent Border and Shadows for Candidates */
+.candidate-card.party-1 {
+    border-top: 5px solid var(--party-blue);
+}
+.candidate-card.party-1:hover {
+    border-color: var(--party-blue);
+    box-shadow: var(--shadow-lg), var(--shadow-glow-blue);
+}
+
+.candidate-card.party-2 {
+    border-top: 5px solid var(--party-red);
+}
+.candidate-card.party-2:hover {
+    border-color: var(--party-red);
+    box-shadow: var(--shadow-lg), var(--shadow-glow-red);
+}
+
+/* Candidate Profile Header */
+.candidate-card-header {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+}
+
+.profile-img-wrapper {
+    position: relative;
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    overflow: hidden;
+    flex-shrink: 0;
+    border: 2px solid var(--border-color);
+    box-shadow: var(--shadow-sm);
+}
+
+.profile-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.candidate-basic-info {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.party-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4px 10px;
+    border-radius: 30px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    width: fit-content;
+}
+
+.party-badge.blue {
+    background-color: var(--party-blue-light);
+    color: var(--party-blue);
+}
+
+.party-badge.red {
+    background-color: var(--party-red-light);
+    color: var(--party-red);
+}
+
+.party-badge i {
+    margin-right: 4px;
+}
+
+.candidate-name {
+    font-size: 1.15rem;
+    font-weight: 800;
+}
+
+.candidate-number {
+    font-size: 0.85rem;
+    font-weight: 700;
+    color: var(--text-secondary);
+}
+
+/* Slogan Area */
+.candidate-slogan {
+    font-size: 0.95rem;
+    font-weight: 700;
+    line-height: 1.4;
+    color: var(--text-primary);
+    padding: 12px 16px;
+    background-color: var(--bg-pill);
+    border-radius: 12px;
+    border-left: 4px solid var(--accent);
+}
+
+.candidate-card.party-1 .candidate-slogan {
+    border-left-color: var(--party-blue);
+}
+.candidate-card.party-2 .candidate-slogan {
+    border-left-color: var(--party-red);
+}
+
+/* Pledge Preview items */
+.pledges-preview {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.preview-title {
+    font-size: 0.8rem;
+    font-weight: 800;
+    color: var(--text-secondary);
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.preview-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.preview-item {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    display: flex;
+    align-items: flex-start;
+    gap: 8px;
+    line-height: 1.35;
+}
+
+.preview-item i {
+    margin-top: 3px;
+    font-size: 0.75rem;
+}
+
+.party-1 .preview-item i {
+    color: var(--party-blue);
+}
+.party-2 .preview-item i {
+    color: var(--party-red);
+}
+
+/* CTA Button in card */
+.card-cta-btn {
+    width: 100%;
+    padding: 12px;
+    border-radius: 14px;
+    border: none;
+    font-size: 0.9rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    background-color: var(--text-primary);
+    color: var(--text-inverse);
+    transition: all 0.2s ease;
+    box-shadow: var(--shadow-sm);
+}
+
+.candidate-card:hover .card-cta-btn {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-md);
+}
+
+.party-1 .card-cta-btn {
+    background-color: var(--party-blue);
+    color: white;
+}
+.party-1:hover .card-cta-btn {
+    background-color: #1d4ed8;
+}
+
+.party-2 .card-cta-btn {
+    background-color: var(--party-red);
+    color: white;
+}
+.party-2:hover .card-cta-btn {
+    background-color: #b91c1c;
+}
+
+/* 8. Modal Styling (Glassmorphism Modal) */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(15, 23, 42, 0.4);
+    backdrop-filter: var(--glass-blur);
+    -webkit-backdrop-filter: var(--glass-blur);
+    z-index: 100;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    animation: fadeIn 0.25s ease-out;
+}
+
+body.dark-theme .modal-overlay {
+    background-color: rgba(0, 0, 0, 0.6);
+}
+
+.modal-content {
+    background-color: var(--bg-modal);
+    border: 1px solid var(--border-color);
+    border-radius: 28px;
+    width: 100%;
+    max-width: 680px;
+    max-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    animation: slideUp 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.modal-close-btn {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background-color: var(--bg-pill);
+    border: none;
+    color: var(--text-primary);
+    cursor: pointer;
+    font-size: 1.2rem;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background-color 0.2s, transform 0.2s;
+    z-index: 10;
+}
+
+.modal-close-btn:hover {
+    background-color: var(--border-hover);
+    transform: rotate(90deg);
+}
+
+/* Modal Candidate Profile */
+.modal-header-profile {
+    padding: 30px 30px 20px 30px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+
+.modal-header-profile.party-1 {
+    background: linear-gradient(180deg, var(--party-blue-glow) 0%, transparent 100%);
+}
+.modal-header-profile.party-2 {
+    background: linear-gradient(180deg, var(--party-red-glow) 0%, transparent 100%);
+}
+
+.modal-profile-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.modal-profile-info h3 {
+    font-size: 1.35rem;
+    font-weight: 800;
+}
+
+.modal-body {
+    padding: 24px 30px 30px 30px;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+/* AI Summary Card */
+.ai-summary-card {
+    background-color: var(--bg-ai-summary);
+    border-radius: 16px;
+    padding: 18px 20px;
+    border: 1px solid rgba(99, 102, 241, 0.15);
+}
+
+.ai-summary-title {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 12px;
+    color: var(--accent);
+}
+
+.ai-icon {
+    font-size: 1.1rem;
+}
+
+.ai-summary-title h4 {
+    font-size: 0.95rem;
+    font-weight: 800;
+}
+
+.ai-summary-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.ai-summary-list li {
+    font-size: 0.88rem;
+    font-weight: 600;
+    color: var(--text-primary);
+    line-height: 1.45;
+    position: relative;
+    padding-left: 20px;
+}
+
+.ai-summary-list li::before {
+    content: "✨";
+    position: absolute;
+    left: 0;
+    top: 0;
+    font-size: 0.85rem;
+}
+
+/* Category Selection Tabs */
+.category-tabs {
+    display: flex;
+    gap: 8px;
+    border-bottom: 1px solid var(--border-color);
+    padding-bottom: 1px;
+    overflow-x: auto;
+    scrollbar-width: none;
+}
+.category-tabs::-webkit-scrollbar {
+    display: none;
+}
+
+.tab-btn {
+    flex: 1;
+    min-width: 80px;
+    background: none;
+    border: none;
+    padding: 12px 8px;
+    font-size: 0.88rem;
+    font-weight: 800;
+    color: var(--text-secondary);
+    cursor: pointer;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    position: relative;
+    transition: color 0.2s;
+    white-space: nowrap;
+}
+
+.tab-btn i {
+    font-size: 1.05rem;
+}
+
+.tab-btn:hover {
+    color: var(--text-primary);
+}
+
+.tab-btn.active {
+    color: var(--accent);
+}
+
+.tab-btn.active::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    right: 0;
+    height: 3px;
+    background-color: var(--accent);
+    border-radius: 3px 3px 0 0;
+    animation: scaleX 0.2s ease-out;
+}
+
+/* Party Specific tab active styling */
+.modal-content.party-1 .tab-btn.active {
+    color: var(--party-blue);
+}
+.modal-content.party-1 .tab-btn.active::after {
+    background-color: var(--party-blue);
+}
+
+.modal-content.party-2 .tab-btn.active {
+    color: var(--party-red);
+}
+.modal-content.party-2 .tab-btn.active::after {
+    background-color: var(--party-red);
+}
+
+/* Detailed Pledges List */
+.pledges-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.pledge-item {
+    background-color: var(--bg-pill);
+    border-radius: 16px;
+    padding: 20px;
+    border: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    transition: transform 0.2s;
+}
+
+.pledge-item:hover {
+    transform: translateY(-2px);
+}
+
+.pledge-item-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+}
+
+.pledge-num-badge {
+    font-size: 0.75rem;
+    font-weight: 800;
+    padding: 2px 8px;
+    border-radius: 6px;
+    color: white;
+    flex-shrink: 0;
+}
+
+.modal-content.party-1 .pledge-num-badge {
+    background-color: var(--party-blue);
+}
+.modal-content.party-2 .pledge-num-badge {
+    background-color: var(--party-red);
+}
+
+.pledge-item-title {
+    font-size: 1rem;
+    font-weight: 800;
+    line-height: 1.35;
+    flex-grow: 1;
+}
+
+.pledge-item-desc {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+/* Pledge Details Table/Sub-info */
+.pledge-sub-info {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    border-top: 1px dashed var(--border-color);
+    padding-top: 12px;
+}
+
+.info-row {
+    display: flex;
+    font-size: 0.8rem;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.info-label {
+    width: 80px;
+    color: var(--text-secondary);
+    flex-shrink: 0;
+}
+
+.info-val {
+    color: var(--text-primary);
+}
+
+/* Interactive Like/Support Button */
+.pledge-like-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 14px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    color: var(--text-secondary);
+    cursor: pointer;
+    align-self: flex-end;
+    transition: all 0.2s;
+}
+
+.pledge-like-btn:hover {
+    color: var(--text-primary);
+    background-color: var(--bg-card-hover);
+    transform: scale(1.05);
+}
+
+.pledge-like-btn.liked {
+    color: #ffffff;
+    border-color: transparent;
+    animation: heartBeat 0.3s ease-in-out;
+}
+
+.modal-content.party-1 .pledge-like-btn.liked {
+    background-color: var(--party-blue);
+}
+.modal-content.party-2 .pledge-like-btn.liked {
+    background-color: var(--party-red);
+}
+
+.pledge-like-btn.liked i {
+    animation: bounce 0.4s ease;
+}
+
+/* 9. Footer Styling */
+.app-footer {
+    border-top: 1px solid var(--border-color);
+    padding-top: 25px;
+    margin-top: 50px;
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.app-footer p {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    font-weight: 500;
+    line-height: 1.4;
+}
+
+.app-footer i {
+    margin-right: 4px;
+}
+
+/* 10. Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(30px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+@keyframes scaleX {
+    from { transform: scaleX(0); }
+    to { transform: scaleX(1); }
+}
+
+@keyframes heartBeat {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+}
+
+.animate-pulse {
+    animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+@keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: .7; transform: scale(0.95); }
+}
+
+/* 11. Responsive Modifications */
+@media (max-width: 480px) {
+    .app-container {
+        padding: 0 16px 60px 16px;
+    }
+    
+    .hero-section {
+        padding: 30px 16px;
+        margin-bottom: 25px;
+    }
+    
+    .hero-content h2 {
+        font-size: 1.45rem;
+    }
+    
+    .hero-content p {
+        font-size: 0.85rem;
+    }
+    
+    .search-input-wrapper {
+        padding: 4px 12px;
+    }
+    
+    .search-input-wrapper input {
+        padding: 10px 0;
+        font-size: 0.95rem;
+    }
+    
+    .modal-content {
+        max-height: 90vh;
+        border-radius: 20px;
+    }
+    
+    .modal-header-profile {
+        padding: 24px 20px 16px 20px;
+        gap: 14px;
+    }
+    
+    .modal-profile-info h3 {
+        font-size: 1.15rem;
+    }
+    
+    .modal-body {
+        padding: 16px 20px 24px 20px;
+        gap: 18px;
+    }
+    
+    .category-tabs {
+        gap: 4px;
+    }
+    
+    .tab-btn {
+        font-size: 0.8rem;
+        padding: 10px 4px;
+    }
+    
+    .tab-btn i {
+        font-size: 0.95rem;
+    }
+    
+    .pledge-item {
+        padding: 16px;
+    }
+    
+    .pledge-item-title {
+        font-size: 0.92rem;
+    }
+    
+    .pledge-item-desc {
+        font-size: 0.82rem;
+    }
+}
+
+/* 12. No Results & No Pledges Placeholders */
+.no-results {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    background-color: var(--bg-card);
+    border: 1px dashed var(--border-color);
+    border-radius: 24px;
+    text-align: center;
+    gap: 12px;
+}
+
+.no-results-icon {
+    font-size: 3rem;
+    color: var(--text-secondary);
+}
+
+.no-results p {
+    font-weight: 700;
+    font-size: 1.1rem;
+}
+
+.no-results .sub-desc {
+    color: var(--text-secondary);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+.no-pledges {
+    text-align: center;
+    padding: 30px;
+    color: var(--text-secondary);
+    font-weight: 600;
+}
